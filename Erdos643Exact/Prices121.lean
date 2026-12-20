@@ -1,0 +1,237 @@
+module
+
+public import Erdos643Exact.PriceCover
+
+-- Astra compiled these files with Lean's default options (auto-bound implicits on).
+set_option autoImplicit true
+set_option relaxedAutoImplicit true
+
+/-! Kernel certificates for maximum degrees at rank four. -/
+
+@[expose] public section
+
+namespace Furedi.Small.Four
+set_option maxRecDepth 4096
+set_option maxHeartbeats 3000000
+
+private theorem priceBand121_9285 : Covered 121 9285 112336 :=
+  certify ⟨100000000,2580000000,11400000000,247594689,247594689,15151186117,7482257193,0,75243,75243,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand121_112337 : Covered 121 112337 196588 :=
+  certify ⟨100000000,2700000000,9900000000,145000000,250234351,15251437408,7565693502,8647484,0,55197,0⟩
+    (.fixed 36) (by decide +kernel)
+
+theorem prices121 : Covered 121 (first4 121) (last4 121) :=
+  priceBand121_9285.join priceBand121_112337
+
+private theorem priceBand122_9443 : Covered 122 9443 115192 :=
+  certify ⟨100000000,2601500000,11495000000,247572708,247572708,15277601751,7557686824,0,73887,73887,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand122_115193 : Covered 122 115193 201586 :=
+  certify ⟨100000000,2722500000,9982500000,145000000,250189258,15378074020,7631224446,8578856,0,54297,0⟩
+    (.fixed 36) (by decide +kernel)
+
+theorem prices122 : Covered 122 (first4 122) (last4 122) :=
+  priceBand122_9443.join priceBand122_115193
+
+private theorem priceBand123_9603 : Covered 123 9603 118096 :=
+  certify ⟨100000000,2623000000,11590000000,247551089,247551089,15404017786,7627232670,0,72624,72624,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand123_118097 : Covered 123 118097 206668 :=
+  certify ⟨100000000,2745000000,10065000000,145000000,250144929,15504711735,7697895336,8535054,0,53568,0⟩
+    (.fixed 37) (by decide +kernel)
+
+theorem prices123 : Covered 123 (first4 123) (last4 123) :=
+  priceBand123_9603.join priceBand123_118097
+
+private theorem priceBand124_9763 : Covered 124 9763 121048 :=
+  certify ⟨100000000,2644500000,11685000000,247529823,247529823,15530434207,7699874037,0,71363,71363,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand124_121049 : Covered 124 121049 211834 :=
+  certify ⟨100000000,2767500000,10147500000,145000000,250101343,15631350478,7777053629,8441957,0,52544,0⟩
+    (.fixed 37) (by decide +kernel)
+
+theorem prices124 : Covered 124 (first4 124) (last4 124) :=
+  priceBand124_9763.join priceBand124_121049
+
+private theorem priceBand125_9925 : Covered 125 9925 124049 :=
+  certify ⟨100000000,2666000000,11780000000,247508902,247508902,15656851022,7771991316,0,70139,70139,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand125_124050 : Covered 125 124050 217086 :=
+  certify ⟨100000000,2790000000,10230000000,145000000,250058482,15757990236,7839438009,8382433,0,51744,0⟩
+    (.fixed 37) (by decide +kernel)
+
+theorem prices125 : Covered 125 (first4 125) (last4 125) :=
+  priceBand125_9925.join priceBand125_124050
+
+private theorem priceBand126_10089 : Covered 126 10089 127100 :=
+  certify ⟨100000000,2687500000,11875000000,247488318,247488318,15783268230,7842154414,0,68964,68964,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand126_127101 : Covered 126 127101 222425 :=
+  certify ⟨100000000,2812500000,10312500000,145000000,250016329,15884631012,7867913136,8387220,0,51351,0⟩
+    (.fixed 37) (by decide +kernel)
+
+theorem prices126 : Covered 126 (first4 126) (last4 126) :=
+  priceBand126_10089.join priceBand126_127101
+
+private theorem priceBand127_10253 : Covered 127 10253 130200 :=
+  certify ⟨100000000,2709000000,11970000000,247468062,247468062,15909685795,7916824974,0,67780,67780,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand127_130201 : Covered 127 130201 227850 :=
+  certify ⟨100000000,2835000000,10395000000,145000000,249974866,16011272762,7988475537,8245883,0,50077,0⟩
+    (.fixed 38) (by decide +kernel)
+
+theorem prices127 : Covered 127 (first4 127) (last4 127) :=
+  priceBand127_10253.join priceBand127_130201
+
+private theorem priceBand128_10419 : Covered 128 10419 133350 :=
+  certify ⟨100000000,2730500000,12065000000,247448126,247448126,16036103703,7984345990,0,66685,66685,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand128_133351 : Covered 128 133351 233362 :=
+  certify ⟨100000000,2857500000,10477500000,145000000,249934076,16137915458,8047800710,8194771,0,49367,0⟩
+    (.fixed 38) (by decide +kernel)
+
+theorem prices128 : Covered 128 (first4 128) (last4 128) :=
+  priceBand128_10419.join priceBand128_133351
+
+private theorem priceBand129_10587 : Covered 129 10587 136550 :=
+  certify ⟨100000000,2752000000,12160000000,247428504,247428504,16162521987,8061463152,0,65538,65538,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand129_136551 : Covered 129 136551 238963 :=
+  certify ⟨100000000,2880000000,10560000000,145000000,249893942,16264559056,8076340381,8199285,0,49000,0⟩
+    (.fixed 38) (by decide +kernel)
+
+theorem prices129 : Covered 129 (first4 129) (last4 129) :=
+  priceBand129_10587.join priceBand129_136551
+
+private theorem priceBand130_10755 : Covered 130 10755 139801 :=
+  certify ⟨100000000,2773500000,12255000000,247409187,247409187,16288940594,8126407097,0,64517,64517,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand130_139802 : Covered 130 139802 244652 :=
+  certify ⟨100000000,2902500000,10642500000,145000000,249854450,16391203582,8162192775,8102418,0,48039,0⟩
+    (.fixed 38) (by decide +kernel)
+
+theorem prices130 : Covered 130 (first4 130) (last4 130) :=
+  priceBand130_10755.join priceBand130_139802
+
+private theorem priceBand131_10925 : Covered 131 10925 143104 :=
+  certify ⟨100000000,2795000000,12350000000,247390169,247390169,16415359544,8206177425,0,63406,63406,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand131_143105 : Covered 131 143105 250432 :=
+  certify ⟨100000000,2925000000,10725000000,145000000,249815583,16517848966,8256212386,8015288,0,47149,0⟩
+    (.fixed 39) (by decide +kernel)
+
+theorem prices131 : Covered 131 (first4 131) (last4 131) :=
+  priceBand131_10925.join priceBand131_143105
+
+private theorem priceBand132_11097 : Covered 132 11097 146458 :=
+  certify ⟨100000000,2816500000,12445000000,247371443,247371443,16541778828,8268522088,0,62453,62453,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand132_146459 : Covered 132 146459 256301 :=
+  certify ⟨100000000,2947500000,10807500000,145000000,249777328,16644495235,8286883306,8016105,0,46787,0⟩
+    (.fixed 39) (by decide +kernel)
+
+theorem prices132 : Covered 132 (first4 132) (last4 132) :=
+  priceBand132_11097.join priceBand132_146459
+
+private theorem priceBand133_11269 : Covered 133 11269 149864 :=
+  certify ⟨100000000,2838000000,12540000000,247353002,247353002,16668198427,8350705336,0,61376,61376,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand133_149865 : Covered 133 149865 262262 :=
+  certify ⟨100000000,2970000000,10890000000,145000000,249739669,16771142323,8373826132,7921547,0,45878,0⟩
+    (.fixed 39) (by decide +kernel)
+
+theorem prices133 : Covered 133 (first4 133) (last4 133) :=
+  priceBand133_11269.join priceBand133_149865
+
+private theorem priceBand134_11443 : Covered 134 11443 153322 :=
+  certify ⟨100000000,2859500000,12635000000,247334839,247334839,16794618319,8410605732,0,60486,60486,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand134_153323 : Covered 134 153323 268314 :=
+  certify ⟨100000000,2992500000,10972500000,145000000,249702594,16897790262,8427264115,7884709,0,45315,0⟩
+    (.fixed 39) (by decide +kernel)
+
+theorem prices134 : Covered 134 (first4 134) (last4 134) :=
+  priceBand134_11443.join priceBand134_153323
+
+private theorem priceBand135_11619 : Covered 135 11619 156833 :=
+  certify ⟨100000000,2881000000,12730000000,247316949,247316949,16921038534,8495318252,0,59441,59441,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand135_156834 : Covered 135 156834 274458 :=
+  certify ⟨100000000,3015000000,11055000000,145000000,249666088,17024438988,8498527354,7839082,0,44710,0⟩
+    (.fixed 40) (by decide +kernel)
+
+theorem prices135 : Covered 135 (first4 135) (last4 135) :=
+  priceBand135_11619.join priceBand135_156834
+
+private theorem priceBand136_11795 : Covered 136 11795 160398 :=
+  certify ⟨100000000,2902500000,12825000000,247299325,247299325,17047459037,8552619828,0,58611,58611,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand136_160399 : Covered 136 160399 280696 :=
+  certify ⟨100000000,3037500000,11137500000,145000000,249630138,17151088484,8585495257,7748613,0,43861,0⟩
+    (.fixed 40) (by decide +kernel)
+
+theorem prices136 : Covered 136 (first4 136) (last4 136) :=
+  priceBand136_11795.join priceBand136_160399
+
+private theorem priceBand137_11973 : Covered 137 11973 164016 :=
+  certify ⟨100000000,2924000000,12920000000,247281962,247281962,17173879848,8639744820,0,57597,57597,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand137_164017 : Covered 137 164017 287028 :=
+  certify ⟨100000000,3060000000,11220000000,145000000,249594732,17277738749,8635828414,7718330,0,43362,0⟩
+    (.fixed 40) (by decide +kernel)
+
+theorem prices137 : Covered 137 (first4 137) (last4 137) :=
+  priceBand137_11973.join priceBand137_164017
+
+private theorem priceBand138_12153 : Covered 138 12153 167688 :=
+  certify ⟨100000000,2945500000,13015000000,247264853,247264853,17300300924,8694599880,0,56821,56821,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand138_167689 : Covered 138 167689 293454 :=
+  certify ⟨100000000,3082500000,11302500000,145000000,249559858,17404389775,8710206084,7669750,0,42769,0⟩
+    (.fixed 41) (by decide +kernel)
+
+theorem prices138 : Covered 138 (first4 138) (last4 138) :=
+  priceBand138_12153.join priceBand138_167689
+
+private theorem priceBand139_12333 : Covered 139 12333 171414 :=
+  certify ⟨100000000,2967000000,13110000000,247247993,247247993,17426722274,8784255822,0,55837,55837,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand139_171415 : Covered 139 171415 299975 :=
+  certify ⟨100000000,3105000000,11385000000,145000000,249525504,17531041540,8797211300,7582953,0,41973,0⟩
+    (.fixed 41) (by decide +kernel)
+
+theorem prices139 : Covered 139 (first4 139) (last4 139) :=
+  priceBand139_12333.join priceBand139_171415
+
+private theorem priceBand140_12515 : Covered 140 12515 175195 :=
+  certify ⟨100000000,2988500000,13205000000,247231377,247231377,17553143905,8836528000,0,55113,55113,0⟩
+    .whole (by decide +kernel)
+
+private theorem priceBand140_175196 : Covered 140 175196 306592 :=
+  certify ⟨100000000,3127500000,11467500000,145000000,249491657,17657693985,8844458403,7558776,0,41532,0⟩
+    (.fixed 41) (by decide +kernel)
+
+theorem prices140 : Covered 140 (first4 140) (last4 140) :=
+  priceBand140_12515.join priceBand140_175196
+
+end Furedi.Small.Four

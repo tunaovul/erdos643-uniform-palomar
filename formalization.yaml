@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Distinct unions of disjoint pairs for every n ≥ 2t + 1 (Erdős #643)"
+  description: >-
+    Consider a family of t-element subsets of an n-element set in which
+    the union of two disjoint members determines the pair up to order.
+    For every t ≥ 4 and every n ≥ 2t + 1, its maximum size is
+    C(n − 1, t − 1) + ⌊(n − 1)/t⌋. The proof gives a family of this size
+    and a matching upper bound. Huang, Ma and Yang settled the original
+    problem for each fixed t ≥ 4 and all sufficiently large n. Yilin Liu
+    independently obtained the same result. This formalization proves only the number.
+    It does not prove uniqueness of the extremal families.
+    No human expert has checked the text.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "Distinct unions of disjoint pairs, for all n at once"
+    id: "https://github.com/tunaovul/erdos643-uniform"
+    type: original-proof
+    location: "https://github.com/tunaovul/erdos643-uniform/tree/0e9edfd"
+    relationship: other
+    note: >-
+      The size formula in Theorem 3 of the source README is the result
+      formalized here. The repository contains the written arguments,
+      AI referee reports and the original Lean proof.
+    author_endorsement: n/a
+  - title: "Hypergraphs in which all disjoint pairs have distinct unions"
+    authors: ["Z. Füredi"]
+    type: paper
+    id: "https://www.erdosproblems.com/643"
+    location: "Combinatorica 4 (1984), 161–168"
+    relationship: background
+    note: >-
+      Füredi introduced the problem. The link gives the problem page,
+      which states the forcing threshold one above the maximum size.
+    author_endorsement: not-contacted
+  - title: "Extremal hypergraphs without generalized 4-cycles"
+    authors: ["H. Huang", "J. Ma", "T. Yang"]
+    type: paper
+    id: "https://arxiv.org/abs/2609.37744"
+    location: "29 September 2026"
+    relationship: background
+    note: >-
+      This paper proves the result for fixed t ≥ 4 and sufficiently large n.
+      The source credits its argument near a star and its deletion procedure.
+    author_endorsement: not-contacted
+  - title: "Extremal uniform hypergraphs with distinct unions of disjoint edges"
+    authors: ["Yilin Liu"]
+    type: manuscript
+    id: "https://github.com/icekylinx/jsp-000523-proof"
+    location: "27 September 2026"
+    relationship: background
+    note: >-
+      Liu independently settled the large-n problem. His inequality
+      on missing star members when two outside members meet is used
+      in the source argument.
+    author_endorsement: not-contacted
+  - title: "Extremal 3-uniform hypergraphs without generalized 4-cycles"
+    authors: ["L. Zhang"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.34038"
+    location: "25 October 2026"
+    relationship: background
+    note: "The displayed size formula fails for infinitely many n when t = 3."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tunaovul/erdos643-uniform/tree/0e9edfd/lean"
+    relationship: builds-on
+    note: >-
+      This entry ports the Lean v4.33.1 development to Lean v4.35.0
+      and Mathlib v4.35.0. It replaces the bridge to formal-conjectures
+      with a direct proof of an IsGreatest statement in Mathlib.
+  - id: "https://github.com/icekylinx/jsp-000523-proof"
+    relationship: other
+    note: "Yilin Liu's Lean package accompanies the earlier large-n result."
+
+status:
+  scope: >-
+    For every t ≥ 4 and n ≥ 2t + 1 the solution proves the exact maximum
+    cardinality. It constructs a full star together with a maximum matching
+    off the centre and proves an upper bound for every admissible family.
+    The source text also describes all cases of equality. That classification
+    is outside the formal statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "not recorded"
+      tool_setup: >-
+        GPT-6.3 Astra found the mathematical proofs and wrote the Lean
+        development in the source repository.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "The human maintainer chose the direction of the work."
+    - method: agent
+      models: ["Claude"]
+      framework: "not recorded"
+      tool_setup: >-
+        Claude sessions reviewed the written proofs, prepared the source
+        text, connected the Lean proof to the formal-conjectures statement
+        and checked the source development.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "The source repository includes the AI referee reports."
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex CLI"
+      tool_setup: >-
+        GPT-6.3 Astra adapted the modules for Lean v4.35.0, wrote the bridge
+        and prepared the Palomar files with offline compiler feedback.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The requested statement uses only Mathlib notions and fixes the
+        ranges of t and n. The proof must use only the standard Lean axioms.
+  spend_usd: "not tracked"
+  notes: >-
+    The human maintainer chose the research direction and decided on
+    publication. The mathematical proofs and their formalization were
+    written by AI models.
+
+fidelity:
+  divergences: >-
+    The source denotes the set size by k. The Lean statement uses t.
+    The IsGreatest formulation makes attainment explicit. The family is
+    a finite set of finite subsets of Fin n. The two orders of the same
+    disjoint pair are identified by the two alternatives in the statement.
+    Furedi.Admissible determines one member up to swapping, and removing
+    that member from the union determines the other. Natural number
+    division gives the floor. The forcing threshold is the maximum plus one.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human expert has checked the text. AI models reviewed the written
+    arguments in the source repository. The Lean proof covers the maximum
+    size only.
+
+alignment:
+  namespace: "Erdos643"
+  statements:
+    - source: "Theorem 3 in the source README, numerical assertion for all t ≥ 4 and n ≥ 2t + 1"
+      lean: "Erdos643.exact_formula"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The greatest attainable cardinality is C(n − 1, t − 1) + ⌊(n − 1)/t⌋.
+        Solution applies erdos643_all_n, which uses Furedi.lower for
+        attainment and Furedi.upper_ge_4 for the upper bound.
+
+acknowledgements: >-
+  Z. Füredi posed the conjecture. H. Huang, J. Ma and T. Yang settled
+  the large-n question, as did Yilin Liu independently. The source
+  credits their arguments near a star and the work of S. Das and T. Tran
+  on stability. The formalization uses Lean and Mathlib.
