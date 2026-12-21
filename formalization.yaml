@@ -25,15 +25,21 @@ classification:
 
 sources:
   - title: "Distinct unions of disjoint pairs, for all n at once"
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "GPT-6.3 Astra (OpenAI)"
+        role: "AI system that found the proofs and wrote the Lean development"
     id: "https://github.com/tunaovul/erdos643-uniform"
-    type: original-proof
+    type: manuscript
     location: "https://github.com/tunaovul/erdos643-uniform/tree/0e9edfd"
-    relationship: other
+    relationship: formalizes
     note: >-
-      The size formula in Theorem 3 of the source README is the result
-      formalized here. The repository contains the written arguments,
+      The earlier public repository in which the result and its Lean proof
+      first appeared. The size formula in Theorem 3 of its README is the
+      result formalized here. The repository contains the written arguments,
       AI referee reports and the original Lean proof.
-    author_endorsement: n/a
+    author_endorsement: participated
   - title: "Hypergraphs in which all disjoint pairs have distinct unions"
     authors: ["Z. Füredi"]
     type: paper
