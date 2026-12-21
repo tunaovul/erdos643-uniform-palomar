@@ -55,7 +55,7 @@ sources:
     type: paper
     id: "https://arxiv.org/abs/2609.37744"
     location: "29 September 2026"
-    relationship: background
+    relationship: adapts
     note: >-
       This paper proves the result for fixed t ≥ 4 and sufficiently large n.
       The source credits its argument near a star and its deletion procedure.
@@ -65,7 +65,7 @@ sources:
     type: manuscript
     id: "https://github.com/icekylinx/jsp-000523-proof"
     location: "27 September 2026"
-    relationship: background
+    relationship: adapts
     note: >-
       Liu independently settled the large-n problem. His inequality
       on missing star members when two outside members meet is used
